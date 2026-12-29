@@ -321,7 +321,7 @@ const submitOrder = () => {
 
         <CheckoutSection
           title="🏠 取餐門市資訊"
-          content="<p>門市名稱：勤益學區總店</p><p>門市地址：台中市太平區中山路二段 xxx 號</p><p>營業時間：11:00 - 20:30</p>"
+          content="<p>門市名稱：拉麵店</p><p>門市位置：臺中 3D 探索地圖內</p><p>營業時間：11:00 - 20:30</p>"
         />
 
         <button class="submit-btn" @click="submitOrder">✅ 確認送出訂單</button>
