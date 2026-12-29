@@ -490,6 +490,17 @@ header {
   background: rgba(0,0,0,0.82); color: #fff; padding: 10px 18px; border-radius: 999px;
   z-index: 300; font-size: 0.95rem; max-width: calc(100% - 40px); text-align: center;
 }
+@media (max-width: 480px) {
+  .container { padding: 14px; padding-bottom: 84px; }
+  header h1 { font-size: 1.5rem; }
+  .map-card { padding: 26px 16px; }
+  .modal-mask { padding: 12px; align-items: flex-end; }
+  .modal { padding: 20px 16px; }
+  .btn-group button { padding: 13px 8px; }
+  .submit-btn, .btn-block { padding: 15px; }
+  .qty-controls button { width: 38px; height: 38px; }
+  .cart-item { align-items: flex-start; }
+}
 .toast-enter-active, .toast-leave-active { transition: opacity 0.25s; }
 .toast-enter-from, .toast-leave-to { opacity: 0; }
 </style>

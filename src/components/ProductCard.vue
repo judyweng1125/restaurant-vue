@@ -42,5 +42,11 @@ const emit = defineEmits(['open']);
 button { background-color: #3498db; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
 button:hover { background-color: #2980b9; }
 button:disabled { background-color: #bbb; cursor: not-allowed; }
+@media (max-width: 480px) {
+  .product-card { padding: 12px; }
+  .thumb { flex-basis: 52px; height: 52px; font-size: 1.6rem; margin-right: 10px; }
+  .product-info h2 { font-size: 1rem; }
+  button { padding: 12px 14px; }
+}
 .tag { font-size: 0.7rem; background: #fff3e0; color: #e67e22; padding: 2px 7px; border-radius: 999px; vertical-align: middle; }
 </style>
