@@ -1,7 +1,7 @@
 {
-  "name": "restaurant",
+  "name": "w8-component-lab",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,10 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.4.0"
+    "vue": "3.5.43"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.0",
-    "vite": "^5.0.0"
+    "@vitejs/plugin-vue": "6.0.9",
+    "vite": "8.3.2"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
   }
 }
