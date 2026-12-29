@@ -188,6 +188,15 @@ const submitOrder = () => {
         </button>
       </div>
 
+      <a class="map-strip" href="https://judyweng1125.github.io/judy3D/?from=ramen" target="_blank" rel="noopener">
+        <span class="map-strip-emoji">🗺️</span>
+        <span class="map-strip-text">
+          <strong>回到臺中 3D 探索地圖</strong>
+          <small>從拉麵店走出來，繼續逛地標</small>
+        </span>
+        <span class="map-strip-arrow">›</span>
+      </a>
+
       <button class="admin-link" @click="currentPage = 'admin'">店家管理後台</button>
     </div>
 
