@@ -164,19 +164,39 @@ const submitOrder = () => {
 
 <template>
   <div class="container">
-    <!-- 入口：3D 地圖探索 + 直接點餐 -->
+    <!-- 首頁：點餐為主，3D 地圖為次要入口 -->
     <div v-if="currentPage === 'home'">
-      <header>
-        <h1>🍜 拉麵店</h1>
-        <p class="home-sub">先在 3D 地圖裡逛逛臺中地標，找到我們店，或直接開始點餐。招牌豚骨拉麵熱賣中！</p>
+      <header class="hero">
+        <div class="hero-emoji">🍜</div>
+        <h1>拉麵店</h1>
+        <p class="home-sub">招牌豚骨拉麵・現點現做</p>
       </header>
-      <div class="map-card">
-        <div class="map-emoji">🗺️</div>
-        <h2>臺中 3D 探索地圖</h2>
-        <p>瞬移 9 個臺中地標、日夜切換、搭火車探索城市，逛完再回來點餐。</p>
-        <a class="map-btn" href="https://judyweng1125.github.io/judy3D/" target="_blank" rel="noopener">進入 3D 地圖探索</a>
+
+      <button class="order-cta" @click="goToMenu">🍽️ 開始點餐</button>
+
+      <h2 class="section-title">招牌推薦</h2>
+      <div class="feature-row">
+        <button class="feature-card" @click="goToMenu">
+          <span class="feature-emoji">🍜</span>
+          <span class="feature-name">招牌豚骨拉麵</span>
+          <span class="feature-price">$180</span>
+        </button>
+        <button class="feature-card" @click="goToMenu">
+          <span class="feature-emoji">🌶️</span>
+          <span class="feature-name">辛味噌拉麵</span>
+          <span class="feature-price">$190</span>
+        </button>
       </div>
-      <button class="submit-btn" @click="goToMenu">🍽️ 直接點餐</button>
+
+      <a class="map-strip" href="https://judyweng1125.github.io/judy3D/" target="_blank" rel="noopener">
+        <span class="map-strip-emoji">🗺️</span>
+        <span class="map-strip-text">
+          <strong>臺中 3D 探索地圖</strong>
+          <small>在地圖裡走進拉麵店，再回來點餐</small>
+        </span>
+        <span class="map-strip-arrow">›</span>
+      </a>
+
       <button class="admin-link" @click="currentPage = 'admin'">店家管理後台</button>
     </div>
 
@@ -467,12 +487,36 @@ header {
 }
 .btn-group button.active { background: #e67e22; border-color: #e67e22; color: #fff; font-weight: bold; }
 
-.home-sub { color: #666; margin: 4px 0 0; }
-.map-card { text-align: center; background: linear-gradient(160deg, #eaf2f8, #d6eaf8); border: 1px solid #cfe3f3; border-radius: 14px; padding: 34px 22px; }
-.map-emoji { font-size: 3.4rem; }
-.map-card h2 { margin: 10px 0 6px; }
-.map-card p { color: #557; margin: 0 0 18px; }
-.map-btn { display: inline-block; background: #3498db; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-size: 1.05rem; font-weight: bold; box-shadow: 0 4px 10px rgba(52,152,219,0.35); }
+.hero { border-bottom: none; margin-bottom: 6px; padding: 18px 0 4px; }
+.hero-emoji { font-size: 3.2rem; line-height: 1; }
+.hero h1 { margin: 8px 0 4px; font-size: 2rem; }
+.home-sub { color: #888; margin: 0; }
+.order-cta {
+  display: block; width: 100%; padding: 18px; margin: 18px 0 26px;
+  background: linear-gradient(135deg, #f39c12, #e67e22); color: #fff; border: none;
+  border-radius: 16px; font-size: 1.3rem; font-weight: bold; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(230,126,34,0.4);
+}
+.order-cta:active { transform: scale(0.99); }
+.section-title { font-size: 1.05rem; margin: 0 0 12px; color: #333; }
+.feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.feature-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: #fff; border: 1px solid #f0e2d0; border-radius: 16px;
+  padding: 20px 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  font-family: inherit;
+}
+.feature-emoji { font-size: 2.4rem; }
+.feature-name { font-weight: bold; color: #333; font-size: 0.98rem; }
+.feature-price { color: #e74c3c; font-weight: bold; }
+.map-strip {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+  background: #eaf2f8; border: 1px solid #d6eaf8; border-radius: 14px; padding: 14px 16px;
+}
+.map-strip-emoji { font-size: 1.7rem; }
+.map-strip-text { flex: 1; display: flex; flex-direction: column; gap: 2px; color: #2c3e50; }
+.map-strip-text small { color: #7a8a99; }
+.map-strip-arrow { font-size: 1.6rem; color: #95a5b5; }
 .admin-link { display: block; margin: 14px auto 0; border: none; background: none; color: #888; cursor: pointer; font-size: 0.9rem; text-decoration: underline; }
 .admin-note { color: #888; font-size: 0.9rem; }
 .admin-form { display: grid; gap: 10px; }
@@ -493,7 +537,6 @@ header {
 @media (max-width: 480px) {
   .container { padding: 14px; padding-bottom: 84px; }
   header h1 { font-size: 1.5rem; }
-  .map-card { padding: 26px 16px; }
   .modal-mask { padding: 12px; align-items: flex-end; }
   .modal { padding: 20px 16px; }
   .btn-group button { padding: 13px 8px; }
