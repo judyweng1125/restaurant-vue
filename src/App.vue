@@ -19,7 +19,7 @@ const defaultMenu = [
   { id: 8, name: '珍珠奶茶', price: 55, emoji: '🧋', category: '飲料', available: true, isDrink: true, desc: '濃郁奶茶搭配Q彈黑糖珍珠，經典手搖飲品。' },
   { id: 9, name: '古早味紅茶', price: 35, emoji: '🧊', category: '飲料', available: true, isDrink: true, desc: '茶香濃郁不苦澀，冰涼解渴。' },
   { id: 10, name: '手工豆花', price: 50, emoji: '🍮', category: '甜點', available: true, isDrink: true, desc: '綿密豆花配黑糖水，飯後甜點剛剛好。' },
-  { id: 11, name: '招牌豚骨拉麵', price: 180, emoji: '🍜', category: '主餐', available: true, desc: '濃郁豚骨湯頭、叉燒與溏心蛋，雲寶寶拉麵店招牌。' },
+  { id: 11, name: '招牌豚骨拉麵', price: 180, emoji: '🍜', category: '主餐', available: true, desc: '濃郁豚骨湯頭、叉燒與溏心蛋，拉麵店招牌。' },
   { id: 12, name: '辛味噌拉麵', price: 190, emoji: '🌶️', category: '主餐', available: true, desc: '味噌湯底帶點辣勁，配玉米與蔥花，越吃越暖。' }
 ];
 const loadJson = (key, fallback) => {
@@ -167,7 +167,7 @@ const submitOrder = () => {
     <!-- 入口：3D 地圖探索 + 直接點餐 -->
     <div v-if="currentPage === 'home'">
       <header>
-        <h1>🍜 雲寶寶拉麵店</h1>
+        <h1>🍜 拉麵店</h1>
         <p class="home-sub">先在 3D 地圖裡逛逛臺中地標，找到我們店，或直接開始點餐。招牌豚骨拉麵熱賣中！</p>
       </header>
       <div class="map-card">
